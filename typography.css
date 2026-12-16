@@ -1,0 +1,199 @@
+/* Shared type and spacing scale. Animation geometry stays in immersive.css. */
+:root{--font-ui:Archivo,Arial,sans-serif;--font-editorial:Archivo,Arial,sans-serif;--type-display:clamp(56px,7.5vw,120px);--type-section:clamp(42px,5.4vw,88px);--type-compact:clamp(28px,3vw,40px);--type-card:clamp(20px,1.65vw,28px);--type-body:14px;--type-small:12px;--type-label:10px;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:32px;--space-5:48px;--space-6:64px;--gutter:clamp(24px,4.8vw,86px)}
+body,input,button{font-family:var(--font-ui)}
+.hero h1,.contact-banner h2{font-size:var(--type-display);font-weight:400;line-height:1.04;letter-spacing:-.055em}
+.manifesto-copy h2,.flow-vision h2,.leadership-flow .development-head h2,.pillar-story h3{font-size:var(--type-section);font-weight:400;line-height:1.06;letter-spacing:-.05em}
+.pillar-heading h2,.flow-intro,.journal-heading h2{font-size:var(--type-compact);font-weight:400;line-height:1.15;letter-spacing:-.035em}
+.journal-card h3{font-size:var(--type-card);font-weight:400;line-height:1.3;letter-spacing:-.025em}
+.flow-vision h2 em,.leadership-flow .development-head h2 em,.contact-banner h2 em{font-family:var(--font-editorial);font-style:italic;font-weight:400;letter-spacing:-.05em}
+.eyebrow,.journal-heading .eyebrow,.journal-card .eyebrow,.manifesto-copy .eyebrow{font-size:var(--type-label);font-weight:500;line-height:1.5;letter-spacing:.16em;text-transform:uppercase}
+.hero-aside p,.manifesto-note,.manifesto-foot p,.pillar-story>p:last-child,.flow-vision .vision-right,.leadership-flow .development-head .development-description,.contact-banner-bottom>p,dialog>p:not(.eyebrow){font-size:var(--type-body);line-height:1.65}
+.fine,.small-note,.hero-intro .fine,.pillar-heading .fine,.manifesto .section-top .fine{font-size:var(--type-label);line-height:1.5;letter-spacing:.12em}
+.text-link,.flow-vision .text-link,.leadership-flow .development-head .text-link,.manifesto-foot .text-link,.journal-card .read-link,.journal-all,.contact-banner-link{font-size:var(--type-label);font-weight:500;line-height:1.5;letter-spacing:.12em;text-transform:uppercase}
+.text-link,.flow-vision .text-link,.leadership-flow .development-head .text-link{padding:var(--space-2) 0 var(--space-1);margin-top:var(--space-2)}
+.contact-banner-link{margin-top:var(--space-3);padding:var(--space-2) 0}.journal-all{margin-top:var(--space-4)}
+.manifesto-copy h2,.leadership-flow .development-head h2{margin:var(--space-3) 0}.pillar-story h3{margin:var(--space-2) 0 var(--space-3)}.flow-vision .vision-right{margin-top:var(--space-3)}.flow-vision .vision-right p+p{margin-top:var(--space-2)}.contact-banner h2{margin-top:var(--space-3)}
+.journal-heading{margin-bottom:var(--space-2)}.journal-heading h2{margin-top:var(--space-2);color:var(--ink)}.journal-card>div{padding-top:var(--space-3)}.journal-card h3{margin:var(--space-1) 0 var(--space-2)}
+.footer-editorial h2,.footer-connect h2{font-size:var(--type-label);font-weight:500;line-height:1.5;letter-spacing:.12em;margin-bottom:var(--space-3)}.footer-connect>p,.footer-email-row input,.footer-nav>a,.footer-explore-links>a{font-size:var(--type-small);line-height:1.65}.footer-email-row button,.footer-legal{font-size:var(--type-label)}.footer-legal{padding-top:var(--space-3)}
+@media(max-width:700px){:root{--type-display:clamp(38px,9.3vw,65px);--type-section:clamp(32px,8.5vw,52px);--type-compact:clamp(25px,6.6vw,34px);--type-card:22px;--type-body:13px;--type-label:10px}.pillar-story h3{font-size:var(--type-section)}.flow-vision .vision-right{font-size:var(--type-body)}.flow-vision .text-link,.leadership-flow .development-head .text-link{font-size:var(--type-label)}.footer-editorial h2,.footer-connect h2{font-size:9px}.manifesto-note{max-width:280px}.journal-heading h2{max-width:320px;margin-left:auto;margin-right:auto}}
+
+/* Fit the journal within its pinned viewport without shrinking the caption area. */
+@media(min-width:701px){
+.journal-stage{min-height:0;height:100svh;padding-top:clamp(20px,4svh,48px);padding-bottom:88px}
+.journal-heading,.journal-window,.journal-all{flex-shrink:0}
+.journal-window{--journal-curve:min(5.5vw,80px);padding-top:38px}
+.journal-card img{height:var(--journal-image-height,min(32vw,40svh))}
+.journal-window:before,.journal-window:after{height:var(--journal-curve)}
+.journal-window:after{top:calc(38px + var(--journal-image-height,min(32vw,40svh)) - var(--journal-curve)/2)}
+.journal-card>div{min-height:var(--journal-caption-height,0px)}
+.motion-off .journal-stage{height:auto;min-height:0}.motion-off .journal-card img{height:min(32vw,50svh)}
+.motion-off .journal-window:after{top:calc(38px + min(32vw,50svh) - var(--journal-curve)/2)}
+}
+@media(min-width:701px) and (prefers-reduced-motion:reduce){.journal-stage{height:auto;min-height:0}.journal-card img{height:min(32vw,50svh)}.journal-window:after{top:calc(38px + min(32vw,50svh) - var(--journal-curve)/2)}}
+
+@media(min-width:701px){.journal-window{overflow:clip;padding-bottom:8px}.motion-off .journal-window{overflow-x:auto}}
+@media(min-width:701px) and (prefers-reduced-motion:reduce){.journal-window{overflow-x:auto}}
+
+/* Short desktop/landscape viewports: keep pinned content inside the visible stage. */
+@media(min-width:701px) and (max-height:760px){
+.is-enhanced .manifesto-stage,.is-enhanced .pillar-stage,.leadership-stage{height:100svh;min-height:0}
+.manifesto-stage{padding-top:24px}.manifesto-copy{margin-top:8svh}.manifesto-copy h2{font-size:clamp(30px,7svh,54px);margin:16px 0}.manifesto-note{font-size:12px}.manifesto-foot{bottom:24px}.manifesto-foot p{font-size:12px;max-width:330px}.manifesto-foot .text-link{margin-top:0}
+.pillar-heading{top:24px}.pillar-heading h2{font-size:clamp(24px,5svh,34px)}.pillar-narrative{top:29%}.pillar-story h3{font-size:clamp(30px,7svh,54px);margin:12px 0 16px}.pillar-story>p:last-child{font-size:12px;max-width:360px}.pillar-counter{font-size:min(15vw,25svh)}.pillar-controls{bottom:24px;gap:16px}.pillar-tab{padding-top:10px;gap:8px}.pillar-tab img{height:clamp(32px,8svh,60px)}.pillar-num{font-size:24px}
+.flow-vision h2{font-size:clamp(28px,7svh,52px)}.flow-vision .vision-right{font-size:12px;margin-top:16px}.flow-vision .vision-right p+p{margin-top:8px}.flow-vision .text-link{margin-top:8px;padding-top:8px}
+.leadership-flow .development-head{top:24px}.leadership-flow .development-head h2{font-size:clamp(30px,8svh,56px);margin:16px 0}.leadership-flow .development-head .development-description{font-size:12px;max-width:390px}.leadership-flow .development-head .text-link{padding-top:8px;margin-top:8px}.leadership-flow .gallery-steps{bottom:40px}.leadership-flow .property-image-label{bottom:108px}.leadership-flow .gallery-open{width:72px;height:72px}
+}
+@media(min-width:701px) and (max-height:500px){
+.manifesto-copy{margin-top:24px}.manifesto-copy h2{margin:12px 0}.manifesto-foot p{font-size:11px;max-width:300px;line-height:1.4}.manifesto-note{line-height:1.4}.manifesto-stage .section-top{margin-bottom:0}
+.pillar-heading .fine{max-width:190px}.pillar-story>p:last-child{max-width:440px;line-height:1.45}.pillar-narrative{top:30%}.pillar-controls{bottom:16px}.pillar-tab img{height:30px}.pillar-tab{padding-top:6px}.pillar-num{font-size:20px}
+.flow-vision{width:49%}.flow-vision h2{font-size:28px}.flow-vision .vision-right{font-size:11px;line-height:1.4;margin-top:10px}.flow-vision .vision-right p+p{margin-top:6px}.flow-vision .text-link{font-size:9px;margin-top:4px;padding:6px 0}
+.leadership-flow .development-head h2{font-size:30px;margin:10px 0}.leadership-flow .development-head .development-description{max-width:330px;font-size:11px;line-height:1.4}.leadership-flow .property-image-label{left:auto;right:var(--gutter);bottom:92px;text-align:right;max-width:260px}.leadership-flow .gallery-open{top:32%;width:60px;height:60px}.leadership-flow .gallery-steps{bottom:20px}
+}
+/* Tablet hero copy needs room beside its supporting column. */
+@media(min-width:701px) and (max-width:1000px){.hero-content{gap:24px}.hero h1{font-size:clamp(44px,6.4vw,64px)}.hero-aside{width:180px}.hero-aside p{font-size:12px}}
+
+@media(min-width:701px) and (max-height:500px){.pillar-narrative{top:27%}.pillar-story h3{font-size:26px;margin:8px 0 10px}.pillar-story>p:last-child{font-size:11px}.pillar-controls{bottom:82px}.pillar-tab img{height:24px}.leadership-flow .gallery-steps{bottom:84px}.leadership-flow .property-image-label{bottom:142px}.leadership-flow .gallery-open{top:26%}}
+
+@media(max-width:700px){.flow-vision{width:56%}.flow-vision h2{font-size:clamp(28px,8vw,40px)}.flow-vision .vision-right{max-width:100%;font-size:12px;line-height:1.55;margin-top:16px}.flow-vision .vision-right p+p{margin-top:12px}.flow-vision .text-link{font-size:9px;letter-spacing:.1em;margin-top:12px;padding-top:10px}}
+
+@media(min-width:701px) and (max-height:500px){.journey-bar{bottom:8px;padding:6px 16px;gap:16px}.journey-bar>a{font-size:18px}.journey-bar .motion-toggle{padding-top:4px;padding-bottom:4px}}
+
+/* Keep zoom inside each image frame; the whole journal card remains a link. */
+.journal-image-frame{display:block;overflow:hidden}
+.journal-card .journal-image-frame img{transform:scale(1);transition:transform .75s cubic-bezier(.22,.7,.22,1),filter .4s}
+@media(hover:hover){.journal-card:hover .journal-image-frame img{transform:scale(1.06)}}
+.journal-card:focus-visible .journal-image-frame img{transform:scale(1.06)}
+@media(max-width:700px){.journal-image-frame{border-radius:50% / 6%}.journal-card .journal-image-frame img{border-radius:0}}
+@media(prefers-reduced-motion:reduce){.journal-card .journal-image-frame img{transform:none!important;transition:none}}
+.motion-off .journal-card .journal-image-frame img{transform:none!important;transition:none}
+
+/* Keep the footer utility links aligned on one desktop baseline. */
+.footer-legal{grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+.footer-legal>span{grid-column:1;grid-row:1}.footer-legal nav{grid-column:2;grid-row:1}.footer-legal .footer-return{grid-column:3;grid-row:1;justify-self:end;margin:0}
+@media(max-width:800px){.footer-legal{grid-template-columns:1fr auto;gap:24px 16px}.footer-legal nav{grid-column:1/-1;grid-row:2}.footer-legal .footer-return{grid-column:2;grid-row:1}}
+
+/* Combined introduction and a newsletter field aligned to its consent line. */
+.manifesto-note{max-width:520px}.manifesto-foot{justify-content:flex-end}
+.footer-connect{width:max-content;max-width:none}.footer-consent{max-width:none;white-space:nowrap}.footer-email-row{width:100%}
+@media(min-width:1101px){.footer-directory{grid-template-columns:minmax(390px,1.35fr) minmax(0,.8fr) minmax(0,1fr);gap:6%}}
+@media(min-width:601px) and (max-width:1100px){.footer-directory{grid-template-columns:1fr 1fr;gap:38px 30px}.footer-connect{grid-column:1/-1}}
+@media(max-width:700px){.manifesto-note{max-width:100%}.manifesto-foot{display:flex;justify-content:flex-start}}
+@media(max-width:600px){.footer-connect{width:100%;max-width:100%}.footer-consent{white-space:normal}}
+@media(min-width:701px) and (max-height:500px){.manifesto-note{max-width:620px;font-size:11px}}
+
+/* Keep the story CTA with its heading and merged introduction. */
+.manifesto-copy{text-align:center}.manifesto-copy .manifesto-note{margin-left:auto;margin-right:auto}.manifesto-copy>.flow-cta{margin-top:24px}
+@media(min-width:701px) and (max-height:500px){.manifesto-copy{margin-top:12px}.manifesto-copy>.flow-cta{margin-top:12px}.manifesto-copy h2{font-size:28px;margin:8px 0}.manifesto-note{line-height:1.4}}
+
+/* Supplied brand artwork; preserve the SVG aspect ratio. */
+.header .brand,.footer-opening .brand{display:block;flex-shrink:0;line-height:0;letter-spacing:0}
+.header .brand-logo{display:block;width:180px;height:auto;object-fit:contain}
+.footer-opening .brand-logo{display:block;width:180px;height:auto;object-fit:contain}
+@media(max-width:700px){.header .brand-logo{width:145px}.footer-opening .brand-logo{width:150px}}
+
+.arrival-intro-meta .intro-brand-logo{display:block;width:180px;height:auto;margin:0 auto;object-fit:contain}@media(max-width:700px){.arrival-intro-meta .intro-brand-logo{width:145px}}
+/* Layout cleanup: one section-heading scale, quieter framing, and static partners. */
+:root{--type-section:clamp(36px,4.5vw,72px)}
+.manifesto-copy h2,.pillar-heading h2,.flow-intro,.flow-vision h2,.leadership-flow .development-head h2,.journal-heading h2,.contact-banner h2{font-family:var(--font-ui);font-size:var(--type-section);font-style:normal;font-weight:400;line-height:1.08;letter-spacing:-.045em}
+.hero-content{bottom:clamp(48px,8svh,96px);align-items:flex-end}.hero-aside{padding-bottom:0}.hero-aside p{margin-bottom:0}
+.hero{min-height:560px}
+.manifesto-copy{width:46%;max-width:660px;margin:clamp(50px,12svh,140px) auto 0}
+.feeling-image{width:23%;max-width:420px;rotate:0}.feeling-image img{height:clamp(280px,42svh,500px);width:100%;object-fit:cover}.feeling-one{left:2%;top:24%}.feeling-two{right:2%;top:40%}
+.pillar-heading{justify-content:center;text-align:center}.pillar-story h3{font-size:var(--type-compact)}
+.gallery-steps button{font-size:var(--type-card);font-weight:400;letter-spacing:-.025em;line-height:1.3}.gallery-steps button span{margin:0}
+.partner-marquee{mask-image:none;overflow:visible;padding:0}.partner-track{width:100%;animation:none;transform:none}.partner-group{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:center}.partner-logo{width:auto;min-width:0;padding:20px}.partners{padding:56px var(--gutter)}
+.journal-stage{justify-content:flex-start;padding-top:48px}.journal-heading{margin-bottom:16px}.journal-heading h2{max-width:1000px}.journal-window{padding-top:38px}
+.journey-bar{border-radius:999px}.journey-bar>a{display:flex;align-items:center}.journey-bar>a img{width:28px;height:28px;object-fit:contain;mix-blend-mode:screen}
+@media(min-width:701px) and (max-height:760px){:root{--type-section:clamp(30px,6.5svh,52px)}.manifesto-copy{margin-top:4svh}.feeling-image img{height:48svh}.pillar-narrative{top:32%}.journal-stage{padding-top:24px}}
+@media(max-width:700px){:root{--type-section:clamp(32px,8.5vw,52px)}.hero{min-height:560px}.hero-content{bottom:56px}.hero-aside{margin-top:24px}.manifesto-copy{width:100%;margin:280px auto 0;max-width:500px}.is-enhanced .manifesto-stage,.motion-off .manifesto-stage{min-height:0;padding-bottom:72px}.feeling-image{width:42%;max-width:none;top:40px}.feeling-one{left:5%}.feeling-two{right:5%;top:68px}.feeling-image img{height:210px}.flow-vision h2{font-size:var(--type-section)}.partners{padding:32px 16px}.partner-group{gap:8px}.partner-logo{padding:12px 2px}.partner-logo.ennismore,.partner-logo.gensler{font-size:22px}.partner-logo.bergman{font-size:12px}.journal-stage,.motion-off .journal-stage{min-height:0;padding-top:48px;padding-bottom:72px}.journal-heading h2{max-width:100%;}.gallery-steps button{font-size:clamp(16px,4.3vw,22px)}.journey-bar>a img{width:24px;height:24px}}
+@media(prefers-reduced-motion:no-preference){
+ @supports ((animation-timeline:view()) and (animation-range:entry)){
+  .manifesto{view-timeline-name:--feeling-entry;view-timeline-axis:block}
+  .feeling-image{animation:feeling-enter auto linear both;animation-timeline:--feeling-entry;animation-range:entry 0% entry 100%}
+  .feeling-one{--entry-x:-130%}.feeling-two{--entry-x:130%}
+  @keyframes feeling-enter{from{transform:translateX(var(--entry-x))}to{transform:translateX(0)}}
+ }
+}
+.motion-off .feeling-image{animation:none;transform:none}
+
+.journey-bar>a img{mix-blend-mode:normal;mask-image:url('assets/elevate-mark.png');mask-mode:luminance;mask-size:contain;mask-repeat:no-repeat;mask-position:center}
+/* Intro progress and consistent section framing. */
+.intro-progress{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);z-index:3;font-size:12px;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.pillar-heading{justify-content:flex-start;text-align:left}
+.pillar-narrative{justify-content:flex-end;text-align:right;align-items:flex-start;gap:3vw}
+.pillar-story{max-width:42%}.pillar-story>p:last-child{margin-left:auto}.pillar-counter{text-align:right}
+.journal-stage{justify-content:center;padding-top:clamp(48px,8svh,96px);padding-bottom:clamp(88px,10svh,112px)}
+.journal-heading h2{margin-top:0}
+@media(max-width:700px){.pillar-story{max-width:calc(100% - 85px)}.pillar-narrative{gap:20px;top:30%}.journal-stage,.motion-off .journal-stage{padding-top:64px;padding-bottom:88px;min-height:100svh}}
+@media(min-width:701px) and (max-height:500px){.pillar-narrative{top:32%}.pillar-story{max-width:55%}.journal-stage{padding-top:32px;padding-bottom:72px}}
+
+.pillar-narrative{flex-direction:column;align-items:flex-end;gap:16px}.pillar-counter{width:auto;font-size:clamp(64px,13svh,140px)}.pillar-story{width:48%;max-width:560px}@media(max-width:700px){.pillar-story{width:85%;max-width:85%}.pillar-counter{font-size:65px}.pillar-narrative{gap:16px}}@media(min-width:701px) and (max-height:500px){.pillar-narrative{top:25%;gap:8px}.pillar-counter{font-size:52px}.pillar-story h3{margin-top:8px;margin-bottom:8px}}
+/* Shared 100px section insets, applied to stages rather than scroll tracks. */
+:root{--section-inset:100px}
+.intro-progress{font-size:var(--type-display);font-weight:400;line-height:1.04;letter-spacing:-.055em;white-space:nowrap}
+.manifesto-stage,.is-enhanced .manifesto-stage,.motion-off .manifesto-stage{padding-top:var(--section-inset);padding-bottom:var(--section-inset);display:flex;align-items:center;justify-content:center}
+.manifesto-copy{margin-top:0;margin-bottom:0}.feeling-one{top:100px}.feeling-two{top:auto;bottom:100px}
+.partners{padding-top:100px;padding-bottom:100px}
+.journal-stage,.motion-off .journal-stage{padding-top:100px;padding-bottom:100px;justify-content:center}
+.contact-banner{min-height:100svh}.contact-banner-content{padding-top:100px;padding-bottom:100px}.contact-banner h2{margin-top:0}
+.pillar-stage,.is-enhanced .pillar-stage,.motion-off .pillar-stage{padding:100px var(--gutter);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;column-gap:40px;row-gap:32px;align-items:center;min-height:700px}
+.pillar-heading{position:relative;inset:auto;grid-column:1;grid-row:1;align-self:start;z-index:1}.pillar-narrative{position:relative;inset:auto;grid-column:2;grid-row:1;z-index:1}.pillar-story{width:100%;max-width:100%}.pillar-controls{position:relative;inset:auto;grid-column:1/-1;grid-row:2;z-index:1}.pillar-story h3{margin:12px 0 16px}.pillar-counter{font-size:clamp(60px,10svh,110px)}.pillar-tab img{height:clamp(32px,7svh,70px)}
+.leadership-flow .development-head{top:100px}.leadership-flow .gallery-steps{bottom:100px}.leadership-flow .property-image-label{bottom:190px}
+.motion-off .flow-vision{padding-top:100px;padding-bottom:100px}
+@media(max-width:700px){.manifesto-stage,.is-enhanced .manifesto-stage,.motion-off .manifesto-stage{display:block;padding-top:100px;padding-bottom:100px}.manifesto-copy{margin-top:270px}.feeling-one{top:100px}.feeling-two{top:128px;bottom:auto}.pillar-stage,.is-enhanced .pillar-stage,.motion-off .pillar-stage{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;min-height:100svh;height:auto;row-gap:40px}.pillar-heading{grid-column:1;grid-row:1}.pillar-narrative{grid-column:1;grid-row:2}.pillar-controls{grid-column:1;grid-row:3}.pillar-story{width:100%;max-width:100%}.pillar-tab img{height:50px}.journal-stage{min-height:100svh}.leadership-flow .development-head{top:100px}.leadership-flow .gallery-steps{bottom:100px}.leadership-flow .property-image-label{bottom:180px}}
+@media(min-width:701px) and (max-height:699px){.is-enhanced .pillar-journey{height:auto;min-height:0}.is-enhanced .pillar-stage{position:relative;height:auto;min-height:700px}.is-enhanced .manifesto-stage{min-height:600px}.pillar-heading{top:auto}.pillar-narrative{top:auto}.pillar-controls{bottom:auto}}
+
+/* Align pillar copy with the heading and give thumbnails more presence. */
+.pillar-narrative{align-self:start}.pillar-tab img{height:150px;width:100%;object-fit:cover}
+.pillar-stage,.is-enhanced .pillar-stage,.motion-off .pillar-stage{min-height:700px}
+@media(max-width:700px){.pillar-stage,.is-enhanced .pillar-stage,.motion-off .pillar-stage{min-height:100svh}.pillar-tab img{height:150px}}
+@media(min-width:701px) and (max-height:699px){.is-enhanced .pillar-journey{height:auto;min-height:0}.is-enhanced .pillar-stage{position:relative;height:auto;min-height:700px}}
+/* The percentage and line share one progress value and fade before expansion. */
+.arrival-intro-rule{top:auto;bottom:16%;z-index:3}
+.arrival-intro-rule span{transform:scaleX(var(--intro-progress,0))}
+.intro-progress{left:3%;right:3%;bottom:calc(16% - 52px);transform:none;height:40px;font-size:clamp(26px,3vw,40px);line-height:1;letter-spacing:-.04em}
+.intro-progress>span{position:absolute;left:calc(var(--intro-progress,0)*100%);transform:translateX(calc(var(--intro-progress,0)*-100%))}
+
+.intro-progress>span{left:50%;transform:translateX(-50%)}
+/* Centered vision between the completed orbit and the project expansion. */
+.flow-vision{width:68%;max-width:1000px;text-align:center}.flow-vision .vision-right{max-width:480px;margin:24px auto 0;text-align:center}.flow-vision h2{margin:0}.flow-vision .text-link{margin-top:24px}
+@media(max-width:700px){.flow-vision{width:84%}.flow-vision .vision-right{max-width:100%;margin-top:20px}.flow-vision h2{font-size:clamp(28px,7.5vw,40px)}}
+@media(max-height:550px){.flow-vision .vision-right{margin-top:12px;font-size:11px;line-height:1.4}.flow-vision .text-link{margin-top:12px}.flow-vision h2{font-size:28px}}
+/* Optical logo sizing; crop unused canvas in CSS and blend light backgrounds. */
+.partners{padding-top:40px;padding-bottom:40px}.partner-logo{height:100px;padding:0;display:flex;align-items:center;justify-content:center;mix-blend-mode:multiply}
+.partner-logo img{object-fit:cover;object-position:center;max-width:100%;filter:brightness(1.06)}
+.partner-logo.ennismore img{width:170px;height:81px}.partner-logo.gensler img{width:215px;height:58px}.partner-logo.bergman img{width:225px;height:40px}
+@media(max-width:700px){.partners{padding-top:28px;padding-bottom:28px}.partner-logo{height:70px}.partner-logo.ennismore img{width:90px;height:43px}.partner-logo.gensler img{width:110px;height:30px}.partner-logo.bergman img{width:112px;height:26px}}
+/* Smaller partner marks with a subtle hover lift in scale. */
+.partner-logo img{transition:transform .35s ease,filter .35s ease;transform:scale(1)}
+.partner-logo.ennismore img{width:128px;height:61px}.partner-logo.gensler img{width:162px;height:44px}.partner-logo.bergman img{width:170px;height:30px}
+.partner-track:has(.partner-logo:hover) .partner-logo:not(:hover){filter:blur(2px);opacity:.55}
+@media(hover:hover){.partner-logo:hover img{transform:scale(1.08)}}
+@media(max-width:700px){.partner-logo.ennismore img{width:72px;height:34px}.partner-logo.gensler img{width:88px;height:24px}.partner-logo.bergman img{width:90px;height:20px}}
+@media(prefers-reduced-motion:reduce){.partner-logo img{transition:none}.partner-logo:hover img{transform:none}}
+.motion-off .partner-logo:hover img{transform:none}
+/* Final optical balance against Bergman. */
+.partner-logo.ennismore img{width:110px;height:52px}.partner-logo.gensler img{width:140px;height:38px}
+@media(max-width:700px){.partner-logo.ennismore img{width:62px;height:30px}.partner-logo.gensler img{width:76px;height:21px}}
+/* Preserve the sunset photograph while keeping white contact copy readable. */
+.contact-banner-image{object-position:50% 60%}
+.contact-banner-shade{background:linear-gradient(90deg,rgba(15,23,19,.55) 0%,rgba(15,23,19,.36) 55%,rgba(15,23,19,.12) 100%)}
+@media(max-width:700px){.contact-banner-image{object-position:55% center}.contact-banner-shade{background:rgba(15,23,19,.47)}}
+
+
+.contact-banner-bottom{margin-left:14%}@media(max-width:700px){.contact-banner-bottom{margin-left:4%}}
+
+/* Match the legal row's lower inset to its space below the divider. */
+.footer.footer-editorial{padding-bottom:var(--space-3)}.footer-legal{padding-top:var(--space-3)}
+
+/* Match the shared section top inset while retaining the approved legal spacing. */
+.footer.footer-editorial{padding-top:80px;padding-bottom:24px}
+
+/* ELEVATE V8: Archivo Standard and Expanded share a variable font. */
+@font-face{font-family:ArchivoDisplay;src:url('assets/Archivo.ttf') format('truetype');font-weight:100 900;size-adjust:91%;font-display:swap}
+:is(h1,h2,h3,.flow-intro,.reading-text,.gallery-steps button,.contact-banner h2 em){font-family:ArchivoDisplay,Archivo,sans-serif!important}
+@font-face{font-family:Archivo;src:url('assets/Archivo.ttf') format('truetype');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:is(h1,h2,h3,.flow-intro,.eyebrow,.gallery-steps button,.pillar-tab,.flow-label,.header nav a,.mobile-menu a){font-variation-settings:'wdth' 114}
+.journal-card .eyebrow,.pillar-counter{font-weight:600}
+.footer-editorial h2,.footer-connect h2,.pillar-tab.active{color:#F5E7CC}
+.footer-legal,.footer-consent{color:#C1D6D5}
+::selection{color:#1E2631;background:#C1D6D5}

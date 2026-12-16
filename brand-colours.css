@@ -1,0 +1,36 @@
+/* ELEVATE V8 colour trial. Keep layout and motion in their original sheets. */
+:root {
+  --tidal: #C1D6D5;
+  --golden: #F5E7CC;
+  --coral: #CE5F4B;
+  --coral-dark: #853324;
+  --peach: #ECA583;
+}
+.reading-progress, .arrival-intro-rule span { background-color: var(--coral); }
+.intro-progress, .arrival-intro-meta p { color: var(--golden); }
+#leadership { background-color: var(--tidal); }
+#leadership .vision-right p { color: var(--ink); }
+#news, #news .journal-window::before, #news .journal-window::after {
+  background-color: var(--golden);
+}
+#news .journal-card .eyebrow { color: var(--coral-dark); }
+#story .flow-cta, .flow-vision .flow-cta, #news .flow-cta {
+  --flow-border: var(--coral-dark);
+  --flow-ink: var(--coral-dark);
+  --flow-fill: #B14430;
+  --flow-hover: var(--paper);
+}
+.header .flow-cta, .development-head .flow-cta,
+.contact-banner .flow-cta, .footer .flow-cta {
+  --flow-fill: var(--tidal);
+  --flow-hover: var(--ink);
+}
+.pillar-tab.active, .gallery-steps button.active {
+  border-top-color: var(--peach);
+  color: var(--golden);
+}
+.footer-editorial h2, .footer-editorial a:not(.flow-cta):hover { color: var(--peach); }
+.footer-consent input { accent-color: var(--peach); }
+
+.hero-aside .hero-seal{display:block;width:clamp(92px,9vw,148px);height:auto;margin-left:auto;filter:drop-shadow(0 1px 5px #0003)}
+@media(max-width:700px){.hero-content .hero-aside{width:100%}.hero-aside .hero-seal{width:78px}}
